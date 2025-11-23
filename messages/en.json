@@ -1,0 +1,31 @@
+{
+  "Home": {
+    "title": "Mystic Forecast",
+    "subtitle": "Explore the Unknown Destiny",
+    "tarot": "Tarot",
+    "astrology": "Astrology",
+    "bazi": "Bazi",
+    "yijing": "I Ching"
+  },
+  "Result": {
+    "loading": "Loading...",
+    "backToHome": "Back to Home",
+    "share": "Share Result",
+    "copied": "Link Copied",
+    "again": "Divinate Again",
+    "title": {
+      "tarot": "Tarot Reading Result",
+      "bazi": "BaZi Analysis",
+      "astrology": "Astrology Forecast",
+      "yijing": "I Ching Result",
+      "default": "Divination Result"
+    },
+    "back": {
+      "tarot": "Back to Tarot",
+      "bazi": "Back to BaZi",
+      "astrology": "Back to Astrology",
+      "yijing": "Back to I Ching",
+      "default": "Back to Home"
+    }
+  }
+}

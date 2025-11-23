@@ -1,0 +1,31 @@
+{
+  "Home": {
+    "title": "神秘预测",
+    "subtitle": "探索未知的命运",
+    "tarot": "塔罗牌",
+    "astrology": "星座",
+    "bazi": "八字",
+    "yijing": "周易"
+  },
+  "Result": {
+    "loading": "加载中...",
+    "backToHome": "返回首页",
+    "share": "分享结果",
+    "copied": "已复制链接",
+    "again": "再次占卜",
+    "title": {
+      "tarot": "塔罗牌占卜结果",
+      "bazi": "生辰八字分析",
+      "astrology": "星座运势分析",
+      "yijing": "周易占卜结果",
+      "default": "占卜结果"
+    },
+    "back": {
+      "tarot": "返回塔罗占卜",
+      "bazi": "返回八字排盘",
+      "astrology": "返回星座运势",
+      "yijing": "返回周易占卜",
+      "default": "返回首页"
+    }
+  }
+}

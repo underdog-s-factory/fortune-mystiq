@@ -1,0 +1,40 @@
+/* 从谷歌字体导入 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* 谷歌字体 */
+  --font-inter: 'Inter', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  font-family: var(--font-inter);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-jetbrains-mono);
+}
+
+/* 优化排版 */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body {
+  font-weight: 400;
+  line-height: 1.6;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+}
+
+strong, b {
+  font-weight: 600;
+}

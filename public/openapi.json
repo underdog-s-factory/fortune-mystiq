@@ -1,0 +1,467 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Mystiq 占卜 API",
+    "description": "提供塔罗牌、八字、周易、星座等占卜服务的 API",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Mystiq Support"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "本地开发服务器"
+    },
+    {
+      "url": "https://mystiq.example.com",
+      "description": "生产服务器"
+    }
+  ],
+  "paths": {
+    "/api/divination/latest": {
+      "get": {
+        "summary": "获取最新占卜结果",
+        "description": "根据类型获取最新的占卜结果",
+        "tags": ["占卜"],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "占卜类型 (tarot, bazi, yijing, astrology)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["tarot", "bazi", "yijing", "astrology"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "获取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "type": "object" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "参数错误" },
+          "404": { "description": "未找到结果" },
+          "500": { "description": "服务器错误" }
+        }
+      }
+    },
+    "/api/divination/tarot": {
+      "post": {
+        "summary": "塔罗牌占卜",
+        "description": "进行塔罗牌占卜，支持多种牌阵",
+        "tags": ["占卜"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question", "spreadType"],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "description": "占卜问题",
+                    "example": "我的事业发展如何？"
+                  },
+                  "spreadType": {
+                    "type": "string",
+                    "enum": ["singleCard", "threeCard", "celticCross", "relationship"],
+                    "description": "牌阵类型",
+                    "example": "threeCard"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "用户名称（可选）",
+                    "example": "张三"
+                  },
+                  "birthDate": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "出生日期（可选）",
+                    "example": "1990-01-15"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "占卜成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "占卜结果"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误"
+          },
+          "500": {
+            "description": "服务器错误"
+          }
+        }
+      },
+      "get": {
+        "summary": "获取塔罗牌 API 信息",
+        "tags": ["占卜"],
+        "responses": {
+          "200": {
+            "description": "API 信息"
+          }
+        }
+      }
+    },
+    "/api/divination/bazi": {
+      "post": {
+        "summary": "生辰八字分析",
+        "description": "根据出生日期和时间进行八字分析",
+        "tags": ["占卜"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["birthDate", "birthTime"],
+                "properties": {
+                  "birthDate": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "出生日期",
+                    "example": "1990-01-15"
+                  },
+                  "birthTime": {
+                    "type": "object",
+                    "required": ["hour", "minute"],
+                    "properties": {
+                      "hour": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 23,
+                        "example": 14
+                      },
+                      "minute": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 59,
+                        "example": 30
+                      }
+                    }
+                  },
+                  "gender": {
+                    "type": "string",
+                    "enum": ["male", "female"],
+                    "description": "性别（可选）",
+                    "example": "male"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "姓名（可选）",
+                    "example": "张三"
+                  },
+                  "question": {
+                    "type": "string",
+                    "description": "具体问题（可选）",
+                    "example": "我的婚姻运如何？"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "分析成功"
+          },
+          "400": {
+            "description": "请求参数错误"
+          },
+          "500": {
+            "description": "服务器错误"
+          }
+        }
+      }
+    },
+    "/api/divination/yijing": {
+      "post": {
+        "summary": "周易占卜",
+        "description": "进行周易占卜，支持时间起卦和数字起卦",
+        "tags": ["占卜"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "description": "占卜问题（可选）",
+                    "example": "我的前景如何？"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": ["time", "numbers"],
+                    "description": "起卦方法",
+                    "example": "time"
+                  },
+                  "numbers": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "数字起卦时的数字数组（method=numbers时必需）",
+                    "example": [1, 2, 3]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "占卜成功"
+          },
+          "500": {
+            "description": "服务器错误"
+          }
+        }
+      }
+    },
+    "/api/divination/astrology": {
+      "post": {
+        "summary": "星座运势分析",
+        "description": "根据出生日期进行星座运势分析",
+        "tags": ["占卜"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["birthDate"],
+                "properties": {
+                  "birthDate": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "出生日期",
+                    "example": "1990-01-15"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "姓名（可选）",
+                    "example": "张三"
+                  },
+                  "question": {
+                    "type": "string",
+                    "description": "具体问题（可选）",
+                    "example": "我今年的爱情运如何？"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "分析成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AstrologyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误"
+          },
+          "500": {
+            "description": "服务器错误"
+          }
+        }
+      }
+    },
+    "/api/divination/astrology/daily": {
+      "get": {
+        "summary": "获取今日星座运势",
+        "description": "获取指定星座的今日详细运势",
+        "tags": ["占卜"],
+        "parameters": [
+          {
+            "name": "sign",
+            "in": "query",
+            "description": "星座名称（如：白羊座）",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["白羊座", "金牛座", "双子座", "巨蟹座", "狮子座", "处女座", "天秤座", "天蝎座", "射手座", "摩羯座", "水瓶座", "双鱼座"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "获取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AstrologyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误"
+          },
+          "404": {
+            "description": "未找到该星座"
+          },
+          "500": {
+            "description": "服务器错误"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "AstrologyResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "sign": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "nameEn": { "type": "string" },
+                  "symbol": { "type": "string" },
+                  "element": { "type": "string" },
+                  "quality": { "type": "string" },
+                  "ruler": { "type": "string" },
+                  "dates": { "type": "string" },
+                  "traits": {
+                    "type": "object",
+                    "properties": {
+                      "positive": { "type": "array", "items": { "type": "string" } },
+                      "negative": { "type": "array", "items": { "type": "string" } }
+                    }
+                  },
+                  "compatibility": {
+                    "type": "object",
+                    "properties": {
+                      "best": { "type": "array", "items": { "type": "string" } },
+                      "challenging": { "type": "array", "items": { "type": "string" } }
+                    }
+                  }
+                }
+              },
+              "dailyFortune": {
+                "type": "object",
+                "properties": {
+                  "overall": { "type": "integer" },
+                  "love": { "$ref": "#/components/schemas/FortuneDetail" },
+                  "career": { "$ref": "#/components/schemas/FortuneDetail" },
+                  "wealth": { "$ref": "#/components/schemas/FortuneDetail" },
+                  "health": { "$ref": "#/components/schemas/FortuneDetail" }
+                }
+              },
+              "luckyElements": {
+                "type": "object",
+                "properties": {
+                  "numbers": { "type": "array", "items": { "type": "integer" } },
+                  "colors": { "type": "array", "items": { "type": "string" } },
+                  "direction": { "type": "string" },
+                  "time": { "type": "string" }
+                }
+              },
+              "personality": {
+                "type": "object",
+                "properties": {
+                  "overview": { "type": "string" },
+                  "strengths": { "type": "array", "items": { "type": "string" } },
+                  "weaknesses": { "type": "array", "items": { "type": "string" } },
+                  "loveStyle": { "type": "string" },
+                  "careerPath": { "type": "string" },
+                  "lifeGoal": { "type": "string" }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "bestMatch": { "type": "array", "items": { "type": "string" } },
+                  "goodMatch": { "type": "array", "items": { "type": "string" } },
+                  "challenging": { "type": "array", "items": { "type": "string" } },
+                  "soulmate": { "type": "string" }
+                }
+              },
+              "interpretation": { "type": "string" },
+              "advice": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "FortuneDetail": {
+        "type": "object",
+        "properties": {
+          "score": { "type": "integer" },
+          "description": { "type": "string" },
+          "advice": { "type": "string" }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "占卜",
+      "description": "占卜相关的 API 端点"
+    }
+  ]
+}
